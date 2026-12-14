@@ -1,0 +1,4 @@
+{
+  "kenar": {"canny_dusuk": 40, "canny_yuksek": 120, "esik": 0.006},
+  "fark": {"fark_esigi": 30, "esik": 0.20}
+}
