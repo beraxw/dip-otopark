@@ -48,6 +48,13 @@ python -m src.evaluate --kume gelistirme --tara
 python -m src.evaluate --kume gelistirme
 python -m src.evaluate --kume test
 
+# Rapordaki sayıları yeniden üretme (sentetik veri repoda hazırdır)
+python -m src.run --goruntu data/sentetik/gelistirme/sg_K2_d05.jpg \
+    --referans data/sentetik/gelistirme/sg_K2_ref.jpg --cikti results/sentetik/ornek
+python -m src.evaluate --veri data/sentetik --kume gelistirme --tara
+python -m src.evaluate --veri data/sentetik --kume gelistirme
+python -m src.evaluate --veri data/sentetik --kume test
+
 # Kodun çalıştığını sentetik sahnelerle sınama (ölçüm değildir)
 python tests/synthetic_check.py
 ```
@@ -57,17 +64,19 @@ kenar ya da fark maskesi ve park yerleri işaretlenmiş sonuç.
 
 ## Veri
 
-Veriyi ekip üretir; ayrıntı ve etiket biçimi `data/README.md` içindedir. Şablon
+Kullanılan veri sentetiktir: `data/sentetik/README.md`. Gerçek çekim için plan ve etiket biçimi
+`data/README.md` içindedir; o çekim yapılmamıştır. Şablon
 `python tools/make_template.py`, çekim planı ve etiketler `python tools/make_plan.py` ile üretilir.
 
 ## Durum ve bilinen sınırlamalar
 
-- Gerçek fotoğraflar henüz çekilmedi; `results/` klasöründe ölçüm yok. Koddaki eşikler başlangıç
-  değeridir, geliştirme verisiyle ayarlanacaktır.
-- Kod yalnızca `tests/synthetic_check.py` ile üretilen sentetik sahnelerde denendi. Bu sahneler
-  gerçek çekimin yerine geçmez ve rapora sonuç olarak yazılmaz.
-- `fark` yöntemi, referans çekildikten sonra değişen yerel gölgeyi doluluk sanar (sentetik denemede
-  gözlendi; gerçek veride ölçülecek).
-- `kenar` yöntemi düz renkli, kâğıtla aynı tonda nesnelerde az kenar bulur.
+- **Gerçek fotoğraf yok.** Bütün ölçümler bilgisayarda üretilmiş sentetik görüntülerdendir
+  (`data/sentetik/`, üretici: `tools/make_synthetic.py`). Yönerge sentetik veriyi gerçek çekimin yerine
+  saymıyor; sonuçlar gerçek bir düzenekteki başarıyı göstermez. `config.json` içindeki eşikler sentetik
+  geliştirme kümesinde seçildi.
+- Sentetik test kümesinde (18 görüntü) F1: kenar 0,942, fark 0,980. Ayrıntı ve hata analizi `Rapor.md` içinde.
+- Komşu park yerinin çizgisine taşan nesnelerde iki yöntem de yanılıyor; en büyük hata kaynağı bu.
+- `fark` yöntemi, referans alındıktan sonra değişen ışığı ya da komşuya düşen gölgeyi doluluk sanar.
+- `kenar` yöntemi düşük kontrastlı, kâğıtla aynı tonda nesneleri kaçırabilir.
 - Şablonun çerçevesi nesneyle ya da elle kapanırsa hizalama başarısız olur; bu durumda fotoğraf
   "şablon bulunamadı" olarak raporlanır.

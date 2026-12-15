@@ -1,7 +1,8 @@
 # Veri
 
-Durum: plan ve etiketler hazır, fotoğraflar henüz çekilmedi. Çekim tamamlanınca bu dosyadaki
-"kim, ne zaman, hangi cihazla" satırları doldurulacak.
+Durum: gerçek çekim planı ve etiketleri hazır, ancak fotoğraflar çekilmedi; `data/gelistirme/` ve
+`data/test/` boştur. Rapordaki ölçümler `data/sentetik/` altındaki bilgisayarda üretilmiş görüntülerden
+gelir; o kümenin açıklaması `data/sentetik/README.md` içindedir. Aşağıdaki bölümler gerçek çekim planını anlatır.
 
 ## Nasıl üretilir
 

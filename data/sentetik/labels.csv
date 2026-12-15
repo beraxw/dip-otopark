@@ -1,0 +1,61 @@
+dosya,kume,kosul,duzen,p1,p2,p3,p4,p5,p6,referans,not
+sg_K1_d01.jpg,gelistirme,K1,1,0,1,0,0,0,1,sg_K1_ref.jpg,P2 nesnesi P1 çizgisinin üstüne taşsın (P1 boş sayılır)
+sg_K1_d02.jpg,gelistirme,K1,2,0,0,0,0,0,0,sg_K1_ref.jpg,
+sg_K1_d03.jpg,gelistirme,K1,3,0,1,0,1,0,0,sg_K1_ref.jpg,İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+sg_K1_d04.jpg,gelistirme,K1,4,1,1,1,0,1,0,sg_K1_ref.jpg,P5 nesnesi P4 çizgisinin üstüne taşsın (P4 boş sayılır)
+sg_K1_d05.jpg,gelistirme,K1,5,0,1,1,0,0,1,sg_K1_ref.jpg,
+sg_K1_d06.jpg,gelistirme,K1,6,1,1,1,0,0,0,sg_K1_ref.jpg,
+sg_K1_d07.jpg,gelistirme,K1,7,1,0,0,0,0,0,sg_K1_ref.jpg,P1 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır) İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+sg_K1_d08.jpg,gelistirme,K1,8,0,0,1,1,0,0,sg_K1_ref.jpg,
+sg_K1_d09.jpg,gelistirme,K1,9,1,0,1,0,1,0,sg_K1_ref.jpg,P1 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır)
+sg_K1_d10.jpg,gelistirme,K1,10,1,0,1,0,0,0,sg_K1_ref.jpg,
+sg_K1_d11.jpg,gelistirme,K1,11,1,1,1,1,1,1,sg_K1_ref.jpg,
+sg_K1_d12.jpg,gelistirme,K1,12,0,0,0,1,0,0,sg_K1_ref.jpg,İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+sg_K1_d13.jpg,gelistirme,K1,13,1,1,0,1,0,1,sg_K1_ref.jpg,
+sg_K1_d14.jpg,gelistirme,K1,14,1,1,0,0,0,1,sg_K1_ref.jpg,
+sg_K2_d01.jpg,gelistirme,K2,1,0,1,0,0,0,1,sg_K2_ref.jpg,P2 nesnesi P1 çizgisinin üstüne taşsın (P1 boş sayılır)
+sg_K2_d02.jpg,gelistirme,K2,2,0,0,0,0,0,0,sg_K2_ref.jpg,
+sg_K2_d03.jpg,gelistirme,K2,3,0,1,0,1,0,0,sg_K2_ref.jpg,İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+sg_K2_d04.jpg,gelistirme,K2,4,1,1,1,0,1,0,sg_K2_ref.jpg,P5 nesnesi P4 çizgisinin üstüne taşsın (P4 boş sayılır)
+sg_K2_d05.jpg,gelistirme,K2,5,0,1,1,0,0,1,sg_K2_ref.jpg,
+sg_K2_d06.jpg,gelistirme,K2,6,1,1,1,0,0,0,sg_K2_ref.jpg,
+sg_K2_d07.jpg,gelistirme,K2,7,1,0,0,0,0,0,sg_K2_ref.jpg,P1 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır) İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+sg_K2_d08.jpg,gelistirme,K2,8,0,0,1,1,0,0,sg_K2_ref.jpg,
+sg_K2_d09.jpg,gelistirme,K2,9,1,0,1,0,1,0,sg_K2_ref.jpg,P1 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır)
+sg_K2_d10.jpg,gelistirme,K2,10,1,0,1,0,0,0,sg_K2_ref.jpg,
+sg_K2_d11.jpg,gelistirme,K2,11,1,1,1,1,1,1,sg_K2_ref.jpg,
+sg_K2_d12.jpg,gelistirme,K2,12,0,0,0,1,0,0,sg_K2_ref.jpg,İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+sg_K2_d13.jpg,gelistirme,K2,13,1,1,0,1,0,1,sg_K2_ref.jpg,
+sg_K2_d14.jpg,gelistirme,K2,14,1,1,0,0,0,1,sg_K2_ref.jpg,
+sg_K3_d01.jpg,gelistirme,K3,1,0,1,0,0,0,1,sg_K3_ref.jpg,P2 nesnesi P1 çizgisinin üstüne taşsın (P1 boş sayılır)
+sg_K3_d02.jpg,gelistirme,K3,2,0,0,0,0,0,0,sg_K3_ref.jpg,
+sg_K3_d03.jpg,gelistirme,K3,3,0,1,0,1,0,0,sg_K3_ref.jpg,İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+sg_K3_d04.jpg,gelistirme,K3,4,1,1,1,0,1,0,sg_K3_ref.jpg,P5 nesnesi P4 çizgisinin üstüne taşsın (P4 boş sayılır)
+sg_K3_d05.jpg,gelistirme,K3,5,0,1,1,0,0,1,sg_K3_ref.jpg,
+sg_K3_d06.jpg,gelistirme,K3,6,1,1,1,0,0,0,sg_K3_ref.jpg,
+sg_K3_d07.jpg,gelistirme,K3,7,1,0,0,0,0,0,sg_K3_ref.jpg,P1 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır) İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+sg_K3_d08.jpg,gelistirme,K3,8,0,0,1,1,0,0,sg_K3_ref.jpg,
+sg_K3_d09.jpg,gelistirme,K3,9,1,0,1,0,1,0,sg_K3_ref.jpg,P1 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır)
+sg_K3_d10.jpg,gelistirme,K3,10,1,0,1,0,0,0,sg_K3_ref.jpg,
+sg_K3_d11.jpg,gelistirme,K3,11,1,1,1,1,1,1,sg_K3_ref.jpg,
+sg_K3_d12.jpg,gelistirme,K3,12,0,0,0,1,0,0,sg_K3_ref.jpg,İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+sg_K3_d13.jpg,gelistirme,K3,13,1,1,0,1,0,1,sg_K3_ref.jpg,
+sg_K3_d14.jpg,gelistirme,K3,14,1,1,0,0,0,1,sg_K3_ref.jpg,
+st_K1_d15.jpg,test,K1,15,0,0,1,0,0,1,st_K1_ref.jpg,P3 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır)
+st_K1_d16.jpg,test,K1,16,1,0,0,0,1,0,st_K1_ref.jpg,P1 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır)
+st_K1_d17.jpg,test,K1,17,1,1,0,0,1,0,st_K1_ref.jpg,İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+st_K1_d18.jpg,test,K1,18,0,1,0,0,1,1,st_K1_ref.jpg,
+st_K1_d19.jpg,test,K1,19,1,0,1,0,1,1,st_K1_ref.jpg,
+st_K1_d20.jpg,test,K1,20,1,1,0,1,0,0,st_K1_ref.jpg,
+st_K2_d15.jpg,test,K2,15,0,0,1,0,0,1,st_K2_ref.jpg,P3 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır)
+st_K2_d16.jpg,test,K2,16,1,0,0,0,1,0,st_K2_ref.jpg,P1 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır)
+st_K2_d17.jpg,test,K2,17,1,1,0,0,1,0,st_K2_ref.jpg,İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+st_K2_d18.jpg,test,K2,18,0,1,0,0,1,1,st_K2_ref.jpg,
+st_K2_d19.jpg,test,K2,19,1,0,1,0,1,1,st_K2_ref.jpg,
+st_K2_d20.jpg,test,K2,20,1,1,0,1,0,0,st_K2_ref.jpg,
+st_K3_d15.jpg,test,K3,15,0,0,1,0,0,1,st_K3_ref.jpg,P3 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır)
+st_K3_d16.jpg,test,K3,16,1,0,0,0,1,0,st_K3_ref.jpg,P1 nesnesi P2 çizgisinin üstüne taşsın (P2 boş sayılır)
+st_K3_d17.jpg,test,K3,17,1,1,0,0,1,0,st_K3_ref.jpg,İki sıra arasındaki boş şeride kalem ya da kâğıt parçası koy (yanıltıcı nesne)
+st_K3_d18.jpg,test,K3,18,0,1,0,0,1,1,st_K3_ref.jpg,
+st_K3_d19.jpg,test,K3,19,1,0,1,0,1,1,st_K3_ref.jpg,
+st_K3_d20.jpg,test,K3,20,1,1,0,1,0,0,st_K3_ref.jpg,

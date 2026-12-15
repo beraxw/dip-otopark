@@ -21,15 +21,18 @@ from .occupancy import decide, draw_result, edge_density, reference_diff
 from .run import ROOT, load_params
 from .template import N_SPOTS
 
+DATA = ROOT / "data"        # --veri ile değişir (ör. data/sentetik)
+OUT = ROOT / "results"      # --veri verilirse results/<klasör adı>
+
 # --tara ile denenen parametre seçenekleri
 SWEEP = {
     "kenar": {
         "variants": [{"canny_dusuk": 40, "canny_yuksek": 120}, {"canny_dusuk": 80, "canny_yuksek": 200}],
-        "thresholds": [0.003, 0.006, 0.010, 0.015, 0.020, 0.030, 0.050],
+        "thresholds": [0.001, 0.002, 0.003, 0.006, 0.010, 0.015, 0.020, 0.030],
     },
     "fark": {
         "variants": [{"fark_esigi": 20}, {"fark_esigi": 30}, {"fark_esigi": 45}],
-        "thresholds": [0.05, 0.10, 0.15, 0.20, 0.30, 0.40],
+        "thresholds": [0.01, 0.02, 0.03, 0.05, 0.10, 0.15, 0.20, 0.30],
     },
 }
 
@@ -37,11 +40,11 @@ SWEEP = {
 def load_rows(split: str) -> list[dict]:
     """data/labels.csv içinden istenen kümenin, dosyası mevcut olan satırlarını okur."""
     rows, missing = [], 0
-    with open(ROOT / "data" / "labels.csv", encoding="utf-8") as f:
+    with open(DATA / "labels.csv", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row["kume"] != split:
                 continue
-            if not (ROOT / "data" / split / row["dosya"]).exists():
+            if not (DATA / split / row["dosya"]).exists():
                 missing += 1
                 continue
             row["etiket"] = [int(row[f"p{i + 1}"]) for i in range(N_SPOTS)]
@@ -70,7 +73,7 @@ class Canons:
     """Düzeltilmiş görüntüleri bir kez hesaplayıp saklar."""
 
     def __init__(self, split: str):
-        self.dir = ROOT / "data" / split
+        self.dir = DATA / split
         self.cache: dict[str, object] = {}
 
     def get(self, name: str):
@@ -109,7 +112,7 @@ def sweep(split: str) -> None:
                 p, rc, f = prf(*counts(pairs))
                 desc = ", ".join(f"{k}={v}" for k, v in variant.items())
                 lines.append(f"| {method} | {desc} | {thr:.3f} | {p:.3f} | {rc:.3f} | {f:.3f} |")
-    out = ROOT / "results" / f"{split}_esik_taramasi.md"
+    out = OUT / f"{split}_esik_taramasi.md"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     print(f"\nkaydedildi: {out}")
@@ -117,7 +120,7 @@ def sweep(split: str) -> None:
 
 def evaluate(split: str) -> None:
     rows, canons, params = load_rows(split), Canons(split), load_params()
-    fail_dir = ROOT / "results" / split / "hatali"
+    fail_dir = OUT / split / "hatali"
     fail_dir.mkdir(parents=True, exist_ok=True)
     lines = [f"# Ölçüm sonuçları ({split} kümesi, {len(rows)} fotoğraf)", ""]
     unaligned = [r["dosya"] for r in rows if canons.get(r["dosya"]) is None]
@@ -152,7 +155,7 @@ def evaluate(split: str) -> None:
         lines += ["", f"Boş yer sayısı ortalama mutlak hatası: {mae:.2f} park yeri",
                   f"En az bir park yeri yanlış olan fotoğraf: {wrong}/{len(rows)}", ""]
 
-    out = ROOT / "results" / f"{split}_olcum.md"
+    out = OUT / f"{split}_olcum.md"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     print(f"kaydedildi: {out}  |  hatalı örnekler: {fail_dir}/")
@@ -162,10 +165,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Otopark doluluk tespiti ölçümü")
     ap.add_argument("--kume", choices=["gelistirme", "test"], default="gelistirme")
     ap.add_argument("--tara", action="store_true", help="parametre/eşik karşılaştırma tablosu üret")
+    ap.add_argument("--veri", default="data", help="labels.csv ve küme klasörlerini içeren klasör (ör. data/sentetik)")
     args = ap.parse_args()
+    global DATA, OUT
+    DATA = ROOT / args.veri
+    if DATA != ROOT / "data":
+        OUT = ROOT / "results" / DATA.name
     if args.tara and args.kume == "test":
         raise SystemExit("Eşik taraması test kümesinde yapılmaz; parametreler yalnızca geliştirme verisinde seçilir.")
-    (ROOT / "results").mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     sweep(args.kume) if args.tara else evaluate(args.kume)
 
 
