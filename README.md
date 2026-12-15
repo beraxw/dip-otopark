@@ -9,7 +9,7 @@ tanıma yoktur.
 
 | Ad | GitHub kullanıcı adı | Sorumluluk |
 |---|---|---|
-| (doldurulacak) | (doldurulacak) | (doldurulacak) |
+| Muhammed Bera Öztürk (231450001) | beraxw | Projenin tamamı. Yapay zekâ katkısı `YapayZeka.md` içinde kayıtlıdır. |
 
 ## Yöntem özeti
 
@@ -36,27 +36,32 @@ pip install -r requirements.txt
 
 ## Çalıştırma
 
+Repodaki sentetik veriyle, olduğu gibi çalışır:
+
 ```bash
-# Tek fotoğraf, bütün ara çıktılarla
-python -m src.run --goruntu data/gelistirme/g_K1_d03.jpg \
-    --referans data/gelistirme/g_K1_ref.jpg --cikti results/ornek
-
-# Geliştirme verisinde parametre karşılaştırma deneyi
-python -m src.evaluate --kume gelistirme --tara
-
-# config.json ile ölçüm (geliştirme / son test)
-python -m src.evaluate --kume gelistirme
-python -m src.evaluate --kume test
-
-# Rapordaki sayıları yeniden üretme (sentetik veri repoda hazırdır)
+# Tek görüntü, bütün ara çıktılarla
 python -m src.run --goruntu data/sentetik/gelistirme/sg_K2_d05.jpg \
     --referans data/sentetik/gelistirme/sg_K2_ref.jpg --cikti results/sentetik/ornek
+
+# Geliştirme kümesinde parametre karşılaştırma deneyi
 python -m src.evaluate --veri data/sentetik --kume gelistirme --tara
+
+# config.json ile ölçüm (geliştirme / son test); rapordaki sayıları yeniden üretir
 python -m src.evaluate --veri data/sentetik --kume gelistirme
 python -m src.evaluate --veri data/sentetik --kume test
 
 # Kodun çalıştığını sentetik sahnelerle sınama (ölçüm değildir)
 python tests/synthetic_check.py
+```
+
+Gerçek çekim yapılırsa (bu fotoğraflar repoda yoktur, komutlar şu an çalışmaz):
+
+```bash
+python -m src.run --goruntu data/gelistirme/g_K1_d03.jpg \
+    --referans data/gelistirme/g_K1_ref.jpg --cikti results/ornek
+python -m src.evaluate --kume gelistirme --tara
+python -m src.evaluate --kume gelistirme
+python -m src.evaluate --kume test
 ```
 
 `src.run` şu dosyaları üretir: orijinal, ikili görüntü, bulunan çerçeve, düzeltilmiş görüntü,
