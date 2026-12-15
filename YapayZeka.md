@@ -6,10 +6,10 @@ Bu dosyadaki oturum kayıtları yapay zekâ yardımıyla hazırlanır. Her kayı
 
 ### Oturum bilgileri
 
-- Katılan öğrenci veya öğrenciler: Bera (diğer ekip üyeleri: öğrenci tarafından doldurulacak)
+- Katılan öğrenci veya öğrenciler: Muhammed Bera Öztürk 231450001
 - Kullanılan araç ve biliniyorsa model: Claude Code, Claude Fable 5.2
 - Çalışmanın amacı: Proje yönergesini okuyup konu seçmek ve konu 08 (masaüstü otopark doluluk tespiti) için repo iskeletini, şablonu, çekim planını ve ilk işlem zincirini kurmak.
-- İlgili uygulama commit'i veya pull request: [öğrenci sonradan ekleyecek]
+- İlgili uygulama commit'i veya pull request: `5c6f375` – `ea565b3` arası 8 commit
 
 ### Yapay zekâ katkısı
 
@@ -67,12 +67,100 @@ Aramaları, kaynak seçimini, özetleri ve `Literatur.md` dosyasının tamamın�
 
 - Yapay zekâ çıktısında neyi değiştirdik veya reddettik, neden?
 
+  Konu 08 önerisini kabul ettim; yukarıdaki "henüz onaylanmadı" ifadesi oturum anındaki durumdur. Bu oturumda üretilen kodda bir değişiklik yapmadım. Önerilen gerçek çekim planını uygulamadım (bkz. oturum 2).
+
 - Hangi kodu ve sonucu kendimiz kontrol ettik?
+
+  Oturumdan sonra `src/align.py`, `src/occupancy.py`, `src/evaluate.py` ve `src/run.py` dosyalarını açıp okudum. `tests/synthetic_check.py` testini ve `src.run` ile tek görüntü çalıştırmayı kendi bilgisayarımda çalıştırıp çıktılarına baktım. Kayıtta yazanlarla çelişen bir şey fark etmedim.
 
 - Önerilen kaynaklardan hangilerini kendimiz okuyup doğruladık?
 
+  Yusnita ve ark. (2012), Al-Kharusi ve Al-Bahadly (2014), Almeida ve ark. (2015, PKLot) ve True (2007) kaynaklarını kendim açıp okudum. Zhang ve ark. (2014) patentini ve "okunamayan kaynaklar" listesindeki çalışmaları okumadım.
+
 - Yapay zekânın kaynak bilgisi veya yorumunda hangi düzeltmeleri yaptık?
+
+  Düzeltme yapmadım. Okuduğum dört kaynakta `Literatur.md` içindeki bilgilerle çelişen bir şey fark etmedim.
 
 - Bu oturumda ne öğrendik?
 
-- Kaydı kontrol eden öğrenciler:
+  Kâğıt nasıl düzeltiliyor (`src/align.py`):
+
+  - Görüntü griye çevrilip hafif bulanıklaştırılıyor, sonra koyu yerler beyaz olacak şekilde siyah-beyaza indiriliyor.
+  - Koyu bölgelerin dış sınırı çıkarılıyor; dört köşeye indirgenebilenler "çerçeve adayı" oluyor.
+  - Dört köşe, düz bir dikdörtgenin dört köşesine eşleniyor. Bu dönüşümün adı homografi; eğik çekilmiş kâğıdı üstten bakılmış gibi yapıyor.
+  - Hangi aday doğru? Düzeltilmiş görüntüde çerçevenin olması gereken yer koyu mu, hemen içi açık mı, sol üstteki kare koyu mu diye bakılıp puan veriliyor. O kare sayesinde ters duran kâğıt da doğru yöne çevriliyor.
+
+  Dolu/boş kararı nasıl veriliyor (`src/occupancy.py`):
+
+  - Her park yerinin çizgiden 6 mm içeride kalan bölgesine bakılıyor; çizginin kendisi ölçüme karışmasın diye.
+  - Kenar yöntemi: o bölgedeki kenar piksellerinin oranı 0,003'ü geçerse dolu.
+  - Fark yöntemi: boş şablonla karşılaştırılıyor; 20 gri seviyeden fazla değişen piksellerin oranı 0,05'i geçerse dolu. Önce iki görüntünün parlaklığı ortadaki boş şeride göre eşitleniyor.
+
+  Makalelerden aklımda kalanlar:
+
+  - Yusnita ve Al-Kharusi: zemine işaret çizip eşikleme ve morfolojiyle karar veriyorlar; ikisi de sayısal doğruluk vermiyor.
+  - PKLot: aynı otoparkta %99'un üstü, hiç görülmemiş otoparkta yaklaşık %89. Yani test koşulu ayrı olmazsa sonuç iyimser çıkar.
+  - True: gölge ve park yeri kenarındaki yabancı nesne tipik hata kaynağı.
+  - Patent (kendisini okumadım, `Literatur.md` içindeki özetten): "kenar yöntemi gölgeye dayanıklıdır" diyor ama ölçüm vermiyor.
+
+- Kaydı kontrol eden öğrenciler: Muhammed Bera Öztürk (231450001)
+
+## Oturum 2 — 14 Aralık 2026
+
+### Oturum bilgileri
+
+- Katılan öğrenci veya öğrenciler: Muhammed Bera Öztürk 231450001
+- Kullanılan araç ve biliniyorsa model: Claude Code, Claude Fable 5.2
+- Çalışmanın amacı: Gerçek çekim yapılamadığı için öğrencinin isteğiyle sentetik bir veri kümesi üretmek, parametre karşılaştırma deneyini ve test ölçümünü bu kümede çalıştırmak, raporu yazmak.
+- İlgili uygulama commit'i veya pull request: `c233b07`
+
+### Yapay zekâ katkısı
+
+Aşağıdaki işlerin tamamını yapay zekâ yaptı; öğrenci kod yazmadı ve deney çalıştırmadı. Sentetik veriye geçme kararı öğrencinindir; yapay zekâ bunun yönergedeki "gerçek çekim yerine geçmez" kuralıyla çeliştiğini ve puan kaybettirebileceğini belirtti.
+
+| İş | Katkı türü | İlgili dosya veya fonksiyon | Uygulama durumu |
+|---|---|---|---|
+| Sentetik sahne üretici (nesne türleri, nesne gölgesi, eğik kamera, gürültü) | kod üretimi | `tools/make_synthetic.py` | dosyaya uygulandı, çalıştırıldı; iki görüntü gözle kontrol edildi |
+| Ölçüm koduna veri klasörü seçeneği | kod üretimi | `src/evaluate.py` (`--veri`) | dosyaya uygulandı, test edildi |
+| Eşik ızgarasının alt uca genişletilmesi | sonuç yorumlama | `src/evaluate.py: SWEEP` | dosyaya uygulandı; yalnızca geliştirme kümesinde çalıştırıldı |
+| Eşik seçimi ve dondurma | sonuç yorumlama | `config.json` | dosyaya uygulandı |
+| Geliştirme ve test ölçümü, hatalı örneklerin kaydı | test hazırlama | `results/sentetik/` | çalıştırıldı |
+| Rapor ve sentetik veri açıklaması | dokümantasyon | `Rapor.md`, `data/sentetik/README.md`, `README.md`, `data/README.md` | dosyaya uygulandı |
+
+### Yöntem ve ders kapsamına uygunluk
+
+- Görüntü işleme yöntemleri oturum 1 ile aynıdır; yeni yöntem eklenmedi.
+- Ders sınırıyla çelişen nokta yöntemde değil veridedir: yönerge verinin ekipçe çekilmesini istiyor ve dijital üretimin gerçek çekim yerine geçmeyeceğini söylüyor. Bu çelişki giderilmedi; `Rapor.md`, `README.md` ve `data/sentetik/README.md` içinde açıkça yazıldı.
+- Eşikler yalnızca geliştirme kümesindeki taramayla seçildi; test kümesi parametreler dondurulduktan sonra bir kez çalıştırıldı ve sonrasında parametre değiştirilmedi.
+
+### Literatür taramasına yapay zekâ katkısı
+
+Bu oturumda literatür taramasına katkı sağlanmadı.
+
+### Doğrulama ve açık sorunlar
+
+- Çalıştırılan: `python -m src.evaluate --veri data/sentetik` ile geliştirme taraması, geliştirme ölçümü ve test ölçümü. Test (18 görüntü): kenar F1 0,942, fark F1 0,980; şablon 60 görüntünün tamamında bulundu.
+- Hata analizindeki "taşan nesne" sayıları hatalı görüntülerin düzen numaralarından çıkarıldı; hatalı görüntülerden yalnızca ikisi (`st_K3_d16_kenar.jpg`, `st_K2_d15_fark.jpg`) gözle incelendi, diğerlerinde hangi park yerinin neden yanlış olduğu tek tek doğrulanmadı.
+- Geliştirme ve test kümeleri aynı üretici koddan çıktığı için test sonucu iyimserdir; gerçek fotoğrafla hiçbir deney yapılmadı.
+- Çalıştırılmayan: repo yeni bir klasöre indirilip README komutlarıyla baştan çalıştırılmadı.
+
+### Öğrencinin dolduracağı bölüm
+
+- Yapay zekâ çıktısında neyi değiştirdik veya reddettik, neden?
+
+  Yapay zekânın hazırladığı gerçek çekim planını (20 düzen, 3 koşul, 60 fotoğraf) uygulamadım; çekim yapamadığım için sentetik veriye geçme kararını ben verdim. Yapay zekâ bunun yönergedeki kuralla çeliştiğini ve puan kaybettirebileceğini söyledi; kararı bunu bilerek verdim.
+
+- Hangi kodu ve sonucu kendimiz kontrol ettik?
+
+  `tools/make_synthetic.py` ile üretilen görüntülere baktım. `python -m src.evaluate --veri data/sentetik` ölçümünü kendi bilgisayarımda çalıştırıp çıktısına baktım. Kayıtta yazan sonuçlarla çelişen bir şey fark etmedim.
+
+- Bu oturumda ne öğrendik?
+
+  - Genel: testte fark yöntemi 0,980, kenar yöntemi 0,942 F1 aldı.
+  - Eşit ışık (K1): fark hatasız. Kenar yöntemi boş yere "dolu" dedi; sebep komşudan taşan nesne.
+  - Gölge (K2): ikisi de 0,971. Patentin iddiası bizde tutmadı; gölge komşu park yerine düşünce iki yöntem de yanıldı.
+  - Loş ve eğik (K3): kenar yöntemi nesne kaçırdı (duyarlılık 0,882); kâğıda yakın tondaki nesne neredeyse hiç kenar üretmiyor.
+  - En büyük hata kaynağı: çizgiye taşan nesne. Testteki 7 hatalı görüntünün 6'sı o düzenlerden.
+  - Dikkat edilecek nokta: fark yöntemi iyi çıktı çünkü boş şablon aynı ışıkta üretildi; ışık sonradan değişirse bozuluyor. Ayrıca veri sentetik olduğu için sonuçlar gerçeğe göre iyimser.
+
+- Kaydı kontrol eden öğrenciler: Muhammed Bera Öztürk (231450001)
